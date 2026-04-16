@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="custom_niif_accounting.NIIFReport" owl="1">
+        <div class="o_action_manager" style="height: 100%; overflow-y: auto;">
+            <div class="container-fluid py-4" style="background-color: #f8f9fa; min-height: 100%;">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h1 class="text-primary fw-bold m-0" style="color: #017e84 !important;">
+                        <i class="fa fa-bar-chart me-2"></i> Reporte Financiero NIIF
+                    </h1>
+                    <button class="btn btn-primary" t-on-click="loadData" style="background-color: #017e84; border-color: #017e84;">
+                        <i class="fa fa-refresh me-1"></i> Actualizar
+                    </button>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card shadow-sm border-0" style="border-radius: 10px;">
+                            <div class="card-body">
+                                <h5 class="card-title text-muted fw-bold">Total Cuentas NIIF con Saldo</h5>
+                                <h2 class="display-5 text-dark m-0"><t t-esc="state.data.length"/></h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card shadow-sm border-0" style="border-radius: 10px;">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead style="background-color: #f0f2f5;">
+                                    <tr>
+                                        <th class="ps-4 py-3">Código NIIF</th>
+                                        <th class="py-3">Descripción</th>
+                                        <th class="text-end py-3">Débito</th>
+                                        <th class="text-end py-3">Crédito</th>
+                                        <th class="text-end pe-4 py-3">Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-if="state.data.length === 0">
+                                        <td colspan="5" class="text-center text-muted fw-bold py-5">
+                                            <i class="fa fa-inbox fa-3x mb-3 text-light"></i><br/>
+                                            No hay movimientos asentados con códigos NIIF.
+                                        </td>
+                                    </tr>
+                                    <tr t-foreach="state.data" t-as="row" t-key="row.code">
+                                        <td class="fw-bold ps-4"><t t-esc="row.code"/></td>
+                                        <td><t t-esc="row.name"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(row.debit)"/></td>
+                                        <td class="text-end"><t t-esc="formatCurrency(row.credit)"/></td>
+                                        <td class="text-end fw-bold pe-4" t-attf-class="{{ row.balance &lt; 0 ? 'text-danger' : 'text-success' }}">
+                                            <t t-esc="formatCurrency(row.balance)"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

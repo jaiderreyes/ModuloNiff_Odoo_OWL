@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_niif_report_owl" model="ir.actions.client">
+        <field name="name">Reporte Financiero NIIF</field>
+        <field name="tag">custom_niif_accounting_report</field>
+    </record>
+
+    <!-- Agregamos el menú en Contabilidad > Reportes -->
+    <menuitem id="menu_niif_report" 
+              name="Reporte Financiero NIIF" 
+              parent="account.menu_finance_reports" 
+              action="action_niif_report_owl" 
+              sequence="100"/>
+</odoo>

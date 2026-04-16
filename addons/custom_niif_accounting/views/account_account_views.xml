@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Heredamos la vista lista de cuentas para añadir las columnas NIIF -->
+        <record id="view_account_list_niif_inherit" model="ir.ui.view">
+            <field name="name">account.account.list.niif.inherit</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_list"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="niif_code" optional="show"/>
+                    <field name="niif_description" optional="show"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Heredamos la vista formulario de cuentas -->
+        <record id="view_account_form_niif_inherit" model="ir.ui.view">
+            <field name="name">account.account.form.niif.inherit</field>
+            <field name="model">account.account</field>
+            <field name="inherit_id" ref="account.view_account_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="niif_code"/>
+                    <field name="niif_description"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

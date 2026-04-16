@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Extend invoice/move form view to add NIIF fields in the invoice lines and journal items -->
+    <record id="view_move_form_inherit_niif" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.niif</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <!-- Add to invoice lines (Facturación) -->
+            <xpath expr="//field[@name='invoice_line_ids']//tree//field[@name='account_id']" position="after">
+                <field name="niif_code" optional="show" readonly="1"/>
+                <field name="niif_description" optional="hide" readonly="1"/>
+            </xpath>
+            
+            <!-- Add to journal items (Apuntes contables de Inventario y Contabilidad) -->
+            <xpath expr="//field[@name='line_ids']//tree//field[@name='account_id']" position="after">
+                <field name="niif_code" optional="show" readonly="1"/>
+                <field name="niif_description" optional="hide" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
